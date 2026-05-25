@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="上海高端老房翻新托管 - 免费评估你的房子能租多少钱">
+<title>翻新托管收益评估 | Jason Li</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --card: #fff; --dark: #1e2328;
+    --green: #2d8c55; --green-light: #e8f5ee;
+    --accent: #d85030; --gray: #82878c; --light: #e0e3e7;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--dark); min-height: 100vh; padding-bottom: 40px;
+  }
+
+  .header {
+    background: linear-gradient(135deg, #1a1e24 0%, #2a3038 100%);
+    color: #fff; padding: 36px 24px 40px; text-align: center;
+  }
+  .header .badge {
+    display: inline-block; background: rgba(255,255,255,.12); color: #bcc2c8;
+    font-size: 13px; padding: 4px 14px; border-radius: 12px; margin-bottom: 14px;
+  }
+  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.4; margin-bottom: 6px; }
+  .header h1 span { color: #4cdf8b; }
+  .header .sub { font-size: 14px; color: #9299a0; }
+
+  .section-title {
+    font-size: 15px; font-weight: 600; color: var(--gray);
+    padding: 28px 20px 12px; letter-spacing: .5px;
+  }
+
+  .card {
+    background: var(--card); margin: 0 16px 16px; border-radius: 16px;
+    padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.04);
+  }
+  .card label { display: block; font-size: 14px; font-weight: 600; color: var(--dark); margin-bottom: 6px; }
+  .card label .unit { font-weight: 400; color: var(--gray); font-size: 12px; }
+  .card input, .card select {
+    width: 100%; height: 48px; border: 1.5px solid var(--light); border-radius: 10px;
+    padding: 0 14px; font-size: 17px; color: var(--dark); background: #fafbfc;
+    outline: none; transition: border .2s;
+  }
+  .card input:focus, .card select:focus { border-color: var(--green); background: #fff; }
+  .input-row { display: flex; gap: 12px; }
+  .input-row > div { flex: 1; }
+  .field-hint { font-size: 12px; color: var(--gray); margin-top: 4px; }
+
+  /* ── Tier selector ── */
+  .tier-cards { display: flex; gap: 10px; margin-top: 8px; }
+  .tier-card {
+    flex: 1; background: #fafbfc; border: 2px solid var(--light); border-radius: 14px;
+    padding: 14px 10px; text-align: center; cursor: pointer; transition: all .2s;
+    user-select: none;
+  }
+  .tier-card:active { transform: scale(.97); }
+  .tier-card.selected { border-color: var(--green); background: var(--green-light); }
+  .tier-card .tier-icon { font-size: 28px; margin-bottom: 4px; }
+  .tier-card .tier-name { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .tier-card .tier-meta { font-size: 11px; color: var(--gray); line-height: 1.4; }
+  .tier-card .tier-cost { font-size: 12px; font-weight: 600; color: var(--dark); margin-top: 4px; }
+  .tier-auto-tag {
+    display: inline-block; background: var(--green); color: #fff; font-size: 10px;
+    padding: 2px 8px; border-radius: 8px; margin-top: 4px;
+  }
+
+  .btn {
+    display: block; width: calc(100% - 32px); margin: 8px 16px 0; height: 52px;
+    border: none; border-radius: 14px; font-size: 18px; font-weight: 700;
+    cursor: pointer; transition: transform .1s, opacity .2s;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-primary { background: var(--green); color: #fff; }
+
+  /* ── Result ── */
+  .result-wrap { display: none; }
+  .result-wrap.show { display: block; }
+
+  .result-hero {
+    background: var(--card); margin: 0 16px 16px; border-radius: 16px;
+    padding: 28px 20px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,.04);
+  }
+  .result-hero .range-label { font-size: 13px; color: var(--gray); margin-bottom: 2px; }
+  .result-hero .range-row {
+    display: flex; justify-content: center; align-items: baseline; gap: 12px;
+  }
+  .result-hero .range-val {
+    font-size: 40px; font-weight: 800; color: var(--green); line-height: 1.1;
+  }
+  .result-hero .range-sep { font-size: 24px; color: var(--light); }
+  .result-hero .big-label { font-size: 15px; color: var(--gray); margin: 6px 0 16px; }
+  .result-hero .summary-line { font-size: 15px; color: var(--dark); line-height: 1.7; }
+  .result-hero .summary-line b { color: var(--green); }
+
+  .result-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 0 16px 16px; }
+  .result-pill {
+    background: var(--card); border-radius: 14px; padding: 16px 10px;
+    text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.03);
+  }
+  .result-pill .val { font-size: 22px; font-weight: 700; }
+  .result-pill .val.green { color: var(--green); }
+  .result-pill .val.orange { color: var(--accent); }
+  .result-pill .lbl { font-size: 12px; color: var(--gray); margin-top: 2px; }
+
+  .roi-card {
+    background: var(--card); margin: 0 16px 16px; border-radius: 16px;
+    padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.04);
+  }
+  .roi-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 14px; }
+  .roi-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0; font-size: 14px; border-bottom: 1px solid #f0f1f3;
+  }
+  .roi-row:last-child { border: none; }
+  .roi-row .val { font-weight: 600; }
+  .roi-row .val.green { color: var(--green); }
+  .compare-box { display: flex; gap: 10px; margin-top: 12px; }
+  .compare-box > div {
+    flex: 1; background: #f8f9fb; border-radius: 10px; padding: 12px; text-align: center;
+  }
+  .compare-box .big { font-size: 18px; font-weight: 700; display: block; }
+  .compare-box .big.dim { color: var(--gray); }
+  .compare-box .sm { font-size: 11px; color: var(--gray); display: block; margin-top: 2px; }
+  .compare-arrow { text-align: center; font-size: 18px; font-weight: 700; color: var(--green); margin: 8px 0; }
+
+  .case-ref {
+    background: var(--green-light); margin: 0 16px 16px; border-radius: 12px;
+    padding: 14px 16px; font-size: 13px; color: var(--green);
+    display: flex; align-items: flex-start; gap: 8px; line-height: 1.5;
+  }
+
+  .cta-section { text-align: center; padding: 20px 16px 10px; }
+  .cta-section .title { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+  .cta-section .sub { font-size: 14px; color: var(--gray); margin-bottom: 18px; }
+  .cta-section .qr-placeholder {
+    width: 160px; height: 160px; margin: 0 auto 12px; border-radius: 14px;
+    border: 2px dashed var(--light); display: flex; align-items: center;
+    justify-content: center; color: var(--gray); font-size: 13px;
+    text-align: center; line-height: 1.5; background: #fff;
+  }
+  .cta-section .wx { font-size: 15px; font-weight: 600; color: var(--dark); }
+
+  .footer { text-align: center; font-size: 11px; color: #b0b5bb; padding: 30px 16px 16px; line-height: 1.6; }
+  .disclaimer { font-size: 11px; color: #b0b5bb; text-align: center; padding: 0 20px; line-height: 1.6; }
+
+  /* Switch tiers link */
+  .switch-tiers {
+    text-align: center; padding: 0 16px 20px; font-size: 14px; color: var(--gray);
+  }
+  .switch-tiers a { color: var(--green); text-decoration: underline; cursor: pointer; }
+
+  .selected-tier-tag {
+    display: inline-block; background: var(--green-light); color: var(--green);
+    font-size: 13px; font-weight: 600; padding: 4px 14px; border-radius: 10px; margin-bottom: 8px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="badge">基于碧云花园真实案例 + 上海市场数据</div>
+  <h1>你的房子翻新后<br>能多赚<span>多少租金</span>？</h1>
+  <div class="sub">动态测算 · 30秒免费评估</div>
+</div>
+
+<!-- ── Form ── -->
+<div class="section-title">📋 填写房源信息</div>
+
+<div class="card">
+  <label>小区名称</label>
+  <input type="text" id="community" placeholder="例：碧云花园" autocomplete="off">
+
+  <div style="height:16px"></div>
+  <div class="input-row">
+    <div>
+      <label>建筑面积 <span class="unit">(㎡)</span></label>
+      <input type="number" id="area" placeholder="例：120" inputmode="numeric">
+    </div>
+    <div>
+      <label>当前月租金 <span class="unit">(元)</span></label>
+      <input type="number" id="currentRent" placeholder="例：30000" inputmode="numeric">
+    </div>
+  </div>
+  <div class="field-hint">填大致的数字即可，后续实勘出精准方案。</div>
+
+  <div style="height:16px"></div>
+  <label>翻新方案</label>
+  <div class="tier-cards" id="tierCards">
+    <!-- filled by JS -->
+  </div>
+  <div class="field-hint" id="tierHint"></div>
+</div>
+
+<button class="btn btn-primary" onclick="calculate()">开始评估 →</button>
+
+<!-- ── Results ── -->
+<div class="result-wrap" id="resultWrap">
+  <div class="section-title" style="padding-top:8px">📊 你的专属评估结果</div>
+
+  <div class="result-hero" id="resultHero"></div>
+  <div class="result-grid" id="resultGrid"></div>
+  <div class="roi-card" id="roiCard"></div>
+
+  <div class="switch-tiers">
+    想看其他方案的效果？ <a onclick="scrollToForm()">返回修改翻新档次 →</a>
+  </div>
+
+  <div class="case-ref">
+    <span>💡</span>
+    <span>数据来源：上海2024年装修市场报价（齐装网/上海装潢网）、碧云花园真实案例（30K→45K/月，7天签约）、自如增益租模式参考。此为估算模型，不构成收益承诺。</span>
+  </div>
+
+  <div class="cta-section">
+    <div class="title">获取精准评估方案</div>
+    <div class="sub">扫码加微信，免费上门实勘 + 定制翻新方案</div>
+    <img src="qr_wechat.jpg" alt="微信二维码" style="width:160px;height:160px;border-radius:14px;display:block;margin:0 auto 12px;">
+    <div class="wx">微信：jasonli617</div>
+  </div>
+</div>
+
+<div class="disclaimer">
+  * 以上估算基于上海市场公开数据和真实案例模型，仅供参考。实际收益取决于房屋现状、市场行情、翻新质量等因素。
+</div>
+
+<div class="footer">
+  Jason Li · 15年高端租赁经验 · 碧云花园翻新托管<br>
+  服务过 Apple · GE · 美孚 · 强生 · 花旗等 30+ 世界 500 强
+</div>
+
+<script>
+// ═══════════════════════════════
+//  Data model (sourced from Shanghai market)
+// ═══════════════════════════════
+var TIERS = [
+  {
+    id: 'light',
+    icon: '🔧',
+    name: '轻改造',
+    desc: '基础刷新，墙面地面厨卫翻新',
+    costLow: 900,
+    costHigh: 1200,
+    upliftLow: 0.15,
+    upliftHigh: 0.25,
+    weeksLow: 3,
+    weeksHigh: 5,
+    signDaysLow: 7,
+    signDaysHigh: 21,
+  },
+  {
+    id: 'standard',
+    icon: '🏠',
+    name: '标准翻新',
+    desc: '全屋翻新，做出产品感',
+    costLow: 1600,
+    costHigh: 2200,
+    upliftLow: 0.25,
+    upliftHigh: 0.40,
+    weeksLow: 6,
+    weeksHigh: 9,
+    signDaysLow: 5,
+    signDaysHigh: 14,
+  },
+  {
+    id: 'premium',
+    icon: '✨',
+    name: '高端翻新',
+    desc: '设计驱动，对标碧云花园案例',
+    costLow: 2800,
+    costHigh: 3500,
+    upliftLow: 0.40,
+    upliftHigh: 0.60,
+    weeksLow: 8,
+    weeksHigh: 14,
+    signDaysLow: 3,
+    signDaysHigh: 7,
+  },
+];
+
+var selectedTier = 'premium'; // default
+
+function autoSelectTier(rent) {
+  if (rent < 8000) return 'light';
+  if (rent < 20000) return 'standard';
+  return 'premium';
+}
+
+function renderTierCards() {
+  var html = '';
+  TIERS.forEach(function(t) {
+    var sel = t.id === selectedTier ? ' selected' : '';
+    var costLabel = '¥' + (t.costLow / 10000).toFixed(1) + '~' + (t.costHigh / 10000).toFixed(1) + '万/百㎡';
+    var autoTag = '';
+    var hintText = '';
+
+    html += '<div class="tier-card' + sel + '" data-tier="' + t.id + '" onclick="pickTier(\'' + t.id + '\')">' +
+      '<div class="tier-icon">' + t.icon + '</div>' +
+      '<div class="tier-name">' + t.name + '</div>' +
+      '<div class="tier-meta">' + t.desc + '</div>' +
+      '<div class="tier-meta">工期' + t.weeksLow + '~' + t.weeksHigh + '周 · 涨' + Math.round(t.upliftLow*100) + '~' + Math.round(t.upliftHigh*100) + '%</div>' +
+      '<div class="tier-cost">' + costLabel + '</div>' +
+      autoTag +
+    '</div>';
+  });
+  document.getElementById('tierCards').innerHTML = html;
+  updateTierHint();
+}
+
+function pickTier(id) {
+  selectedTier = id;
+  renderTierCards();
+  // Recalculate if results are visible
+  if (document.getElementById('resultWrap').classList.contains('show')) {
+    calculate();
+  }
+}
+
+function updateTierHint() {
+  var t = TIERS.find(function(x) { return x.id === selectedTier; });
+  var hint = '✅ 当前选择：' + t.name + ' — 翻新成本 ¥' + (t.costLow / 10000).toFixed(1) + '~' + (t.costHigh / 10000).toFixed(1) + '万/百㎡，租金涨幅 ' + Math.round(t.upliftLow*100) + '~' + Math.round(t.upliftHigh*100) + '%';
+  document.getElementById('tierHint').textContent = hint;
+}
+
+// Auto-select on input change
+document.addEventListener('DOMContentLoaded', function() {
+  renderTierCards();
+
+  var rentInput = document.getElementById('currentRent');
+  rentInput.addEventListener('input', function() {
+    var rent = parseFloat(this.value);
+    if (rent > 0) {
+      var auto = autoSelectTier(rent);
+      if (selectedTier !== auto) {
+        selectedTier = auto;
+        renderTierCards();
+      }
+    }
+  });
+});
+
+// ═══════════════════════════════
+//  Calculation
+// ═══════════════════════════════
+function fmtMoney(n) {
+  if (Math.abs(n) >= 10000) return '¥' + (n / 10000).toFixed(1) + '万';
+  return '¥' + n.toLocaleString('zh-CN');
+}
+function fmtNum(n) {
+  return n.toLocaleString('zh-CN');
+}
+function range(low, high, fn) {
+  return fn(low) + ' ~ ' + fn(high);
+}
+
+function calculate() {
+  var community = document.getElementById('community').value.trim() || '你的小区';
+  var area = parseFloat(document.getElementById('area').value);
+  var currentRent = parseFloat(document.getElementById('currentRent').value);
+  if (!area || area <= 0) { alert('请填写建筑面积'); return; }
+  if (!currentRent || currentRent <= 0) { alert('请填写当前月租金'); return; }
+
+  var t = TIERS.find(function(x) { return x.id === selectedTier; });
+
+  // Conservative estimate
+  var newRentLow = Math.round(currentRent * (1 + t.upliftLow));
+  var monthlyGainLow = newRentLow - currentRent;
+  var renoCostLow = Math.round(area * t.costLow);
+  var paybackLow = Math.round(renoCostLow / monthlyGainLow);
+  var renoWeeksLow = t.weeksLow;
+
+  // Optimistic estimate
+  var newRentHigh = Math.round(currentRent * (1 + t.upliftHigh));
+  var monthlyGainHigh = newRentHigh - currentRent;
+  var renoCostHigh = Math.round(area * t.costHigh);
+  var paybackHigh = Math.round(renoCostHigh / monthlyGainHigh);
+  var renoWeeksHigh = t.weeksHigh;
+
+  // 5-year: use midpoint
+  var newRentMid = Math.round((newRentLow + newRentHigh) / 2);
+  var renoCostMid = Math.round((renoCostLow + renoCostHigh) / 2);
+  var midGain = newRentMid - currentRent;
+
+  // No reno: 1mo vacancy/yr
+  var noReno5yr = currentRent * 11 * 5;
+  // With reno: year1 lose ~(reno weeks + ~4 weeks move-in), then full
+  var renoMonthsMid = (t.weeksLow + t.weeksHigh) / 2 / 4.3;
+  var lostMonths = Math.min(3, Math.max(2, Math.ceil(renoMonthsMid + 1)));
+  var withReno5yr = newRentMid * (12 - lostMonths) + newRentMid * 12 * 4 - renoCostMid;
+  var gain5yr = withReno5yr - noReno5yr;
+
+  // ── Hero ──
+  document.getElementById('resultHero').innerHTML =
+    '<div class="selected-tier-tag">' + t.icon + ' ' + t.name + '方案</div>' +
+    '<div class="range-label">翻新后预估月租金</div>' +
+    '<div class="range-row">' +
+      '<span class="range-val">¥' + fmtNum(newRentLow) + '</span>' +
+      '<span class="range-sep">~</span>' +
+      '<span class="range-val">¥' + fmtNum(newRentHigh) + '</span>' +
+    '</div>' +
+    '<div class="big-label">涨幅 ' + Math.round(t.upliftLow*100) + '% ~ ' + Math.round(t.upliftHigh*100) + '%</div>' +
+    '<div class="summary-line">' +
+      '比现在 <b>每月多赚 ¥' + fmtNum(monthlyGainLow) + ' ~ ¥' + fmtNum(monthlyGainHigh) + '</b><br>' +
+      '工期 ' + t.weeksLow + '~' + t.weeksHigh + '周 · 翻新后 ' + t.signDaysLow + '~' + t.signDaysHigh + '天可签约' +
+    '</div>';
+
+  // ── Pills ──
+  document.getElementById('resultGrid').innerHTML =
+    '<div class="result-pill">' +
+      '<div class="val green">+' + Math.round(t.upliftLow*100) + '~' + Math.round(t.upliftHigh*100) + '%</div>' +
+      '<div class="lbl">租金涨幅</div>' +
+    '</div>' +
+    '<div class="result-pill">' +
+      '<div class="val green">' + fmtMoney(monthlyGainLow * 12) + '~' + fmtMoney(monthlyGainHigh * 12) + '</div>' +
+      '<div class="lbl">每年多收</div>' +
+    '</div>' +
+    '<div class="result-pill">' +
+      '<div class="val orange">' + paybackHigh + '~' + paybackLow + '个月</div>' +
+      '<div class="lbl">预计回本</div>' +
+    '</div>';
+
+  // ── Detail ──
+  document.getElementById('roiCard').innerHTML =
+    '<h3>📋 ' + community + ' — ' + t.name + ' 收益明细</h3>' +
+    '<div class="roi-row"><span>当前月租金</span><span class="val">¥' + fmtNum(currentRent) + '</span></div>' +
+    '<div class="roi-row"><span>翻新后月租金</span><span class="val green">¥' + fmtNum(newRentLow) + ' ~ ¥' + fmtNum(newRentHigh) + '</span></div>' +
+    '<div class="roi-row"><span>每月净增</span><span class="val green">+¥' + fmtNum(monthlyGainLow) + ' ~ ¥' + fmtNum(monthlyGainHigh) + '</span></div>' +
+    '<div class="roi-row"><span>每年净增</span><span class="val green">+¥' + fmtNum(monthlyGainLow * 12) + ' ~ ¥' + fmtNum(monthlyGainHigh * 12) + '</span></div>' +
+    '<div class="roi-row"><span>翻新投入（' + area + '㎡）</span><span class="val">' + fmtMoney(renoCostLow) + ' ~ ' + fmtMoney(renoCostHigh) + '</span></div>' +
+    '<div class="roi-row"><span>回本周期</span><span class="val orange">' + paybackHigh + ' ~ ' + paybackLow + ' 个月</span></div>' +
+    '<div class="roi-row"><span>工期</span><span class="val">' + t.weeksLow + ' ~ ' + t.weeksHigh + ' 周</span></div>' +
+    '<div style="margin-top:16px; font-size:14px; font-weight:600;">5 年租金对比（取中值）</div>' +
+    '<div class="compare-box">' +
+      '<div><span class="big dim">' + fmtMoney(noReno5yr) + '</span><span class="sm">不翻新<br>（含空置期）</span></div>' +
+      '<div><span class="big">' + fmtMoney(withReno5yr) + '</span><span class="sm">翻新托管<br>（扣翻新成本）</span></div>' +
+    '</div>' +
+    '<div class="compare-arrow">5年多赚 ' + fmtMoney(gain5yr) + '</div>';
+
+  document.getElementById('resultWrap').classList.add('show');
+  document.getElementById('resultWrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function scrollToForm() {
+  document.getElementById('community').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+</script>
+
+</body>
+</html>
